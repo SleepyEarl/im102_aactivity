@@ -6,6 +6,7 @@ $result = $conn->query($sql);
 
 <!DOCTYPE html>
 <html>
+
 <head>
     <title>Student List</title>
     <style>
@@ -14,20 +15,27 @@ $result = $conn->query($sql);
             margin: 20px;
             background: #f5f5f5;
         }
+
         .container {
             max-width: 900px;
             margin: 0 auto;
             background: white;
             padding: 25px;
             border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
         }
-        h1 { color: #333; margin-top: 0; }
+
+        h1 {
+            color: #333;
+            margin-top: 0;
+        }
+
         table {
             width: 100%;
             border-collapse: collapse;
             margin-top: 15px;
         }
+
         th {
             background: #333;
             color: white;
@@ -36,13 +44,24 @@ $result = $conn->query($sql);
             font-size: 0.9em;
             text-transform: uppercase;
         }
+
         td {
             padding: 10px 12px;
             border-bottom: 1px solid #eee;
         }
-        tr:hover { background: #f9f9f9; }
-        tr:nth-child(even) { background: #fafafa; }
-        tr:nth-child(even):hover { background: #f0f0f0; }
+
+        tr:hover {
+            background: #f9f9f9;
+        }
+
+        tr:nth-child(even) {
+            background: #fafafa;
+        }
+
+        tr:nth-child(even):hover {
+            background: #f0f0f0;
+        }
+
         .count {
             margin-top: 15px;
             color: #666;
@@ -50,6 +69,7 @@ $result = $conn->query($sql);
         }
     </style>
 </head>
+
 <body>
 
     <div class="container">
@@ -68,21 +88,37 @@ $result = $conn->query($sql);
                 <th>Date Added</th>
                 <th>Email</th>
                 <th>Phone</th>
-                <th>Address</th>   
+                <th>Address</th>
+                <th>Actions</th>
             </tr>
+
 
             <?php if ($result && $result->num_rows > 0): ?>
                 <?php while ($row = $result->fetch_assoc()): ?>
-                <tr>
-                    <td><?= $row['id'] ?></td>
-                    <td><?= htmlspecialchars($row['name'] ?? '') ?></td>
-                    <td><?= htmlspecialchars($row['course'] ?? '') ?></td>
-                    <td><?= htmlspecialchars($row['year'] ?? '') ?></td>
-                    <td><?= htmlspecialchars($row['date_added'] ?? '') ?></td>
-                    <td><?= htmlspecialchars($row['email'] ?? '') ?></td>
-                    <td><?= htmlspecialchars($row['phone'] ?? '') ?></td>
-                    <td><?= htmlspecialchars($row['address'] ?? '') ?></td>
-                </tr>
+                    <tr>
+                    
+                        <td><?= $row['id'] ?></td>
+                        <td><?= htmlspecialchars($row['name'] ?? '') ?></td>
+                        <td><?= htmlspecialchars($row['course'] ?? '') ?></td>
+                        <td><?= htmlspecialchars($row['year'] ?? '') ?></td>
+                        <td><?= htmlspecialchars($row['date_added'] ?? '') ?></td>
+                        <td><?= htmlspecialchars($row['email'] ?? '') ?></td>
+                        <td><?= htmlspecialchars($row['phone'] ?? '') ?></td>
+                        <td><?= htmlspecialchars($row['address'] ?? '') ?></td>
+                         <td>
+                        <a href="edit.php?id=<?= $row['id'] ?>"
+                            style="color: #2196F3; text-decoration: none; margin-right: 10px;">Edit</a>
+                        <a href="delete.php?id=<?= $row['id'] ?>"
+                            style="color: #f44336; text-decoration: none;"
+                            onclick="return confirm('Delete this student?')">Delete</a>
+                    </td>
+                    </tr>
+
+            
+
+
+
+
                 <?php endwhile; ?>
             <?php else: ?>
                 <tr>
@@ -94,4 +130,5 @@ $result = $conn->query($sql);
         <p class="count">Total: <?= $result ? $result->num_rows : 0 ?> student(s)</p>
     </div>
 </body>
+
 </html>
